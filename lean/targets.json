@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-084548-CC5B-HomflyptYangBaxterMaximumLetterHomologySplitting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every alphabet size $m\\ge 1$, homological degree $n\\ge 0$, and cutoff $\\ell\\ge 0$, the following isomorphism of $K$-modules exists:\n\n$$\nH_n(C_\\bullet^{mf})\\cong H_n(C_\\bullet^{mf,\\ell})\\oplus\nH_n(C_\\bullet^{mf}/C_\\bullet^{mf,\\ell}).\n$$",
+          "title": "Homology splitting by maximum-letter multiplicity for the HOMFLYPT Yang–Baxter operator",
+          "value": "The conjecture asks whether the maximum-letter filtration decomposes the homology of the final complexes, the building blocks used to compute HOMFLYPT Yang–Baxter homology."
+        },
+        "zh": {
+          "statement": "对任意字母表大小 $m\\ge 1$、同调次数 $n\\ge 0$ 及过滤上界 $\\ell\\ge 0$，存在如下 $K$-模同构：\n\n$$\nH_n(C_\\bullet^{mf})\\cong H_n(C_\\bullet^{mf,\\ell})\\oplus\nH_n(C_\\bullet^{mf}/C_\\bullet^{mf,\\ell}).\n$$",
+          "title": "HOMFLYPT 杨–巴克斯特同调按最大字母出现次数的分裂",
+          "value": "最终复形是计算 HOMFLYPT 杨–巴克斯特同调的基本组成部分。本猜想研究按最大字母出现次数过滤能否分解最终复形的同调。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony Christiana",
+          "Ben Clingenpeel",
+          "Huizheng Guo",
+          "Jinseok Oh",
+          "Józef H. Przytycki",
+          "Xiao Wang",
+          "Hongdae Yun"
+        ],
+        "locator": "Section Five dot Three, Conjecture Five dot Nine, page nineteen of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "The seven named authors defined the final complex and proposed this homology decomposition. Their table on page twenty reports calculations after specializing the parameter.",
+        "revision": "992d6a88002cadb8524b6abc1d09a2b4a3644aaa",
+        "sha256": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd"
+      },
+      "state": "preparing",
+      "target_digest": "78b1afe5af78727889d1aea07b892bb2288b7ae5eda729820a9b1bd4bb9dee2b"
+    }
+  }
 }
