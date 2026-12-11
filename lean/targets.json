@@ -24,6 +24,30 @@
           "value": "最终复形是计算 HOMFLYPT 杨–巴克斯特同调的基本组成部分。本猜想研究按最大字母出现次数过滤能否分解最终复形的同调。"
         }
       },
+      "review": {
+        "boundary_cases": "The binders cover a one-letter alphabet, degree zero and cutoff zero. Below the number of required letters there are no retained words and the corresponding chain group vanishes.",
+        "correspondence": {
+          "conclusion": "Final homology in the selected degree is linearly isomorphic to the direct sum of the filtered homology and the quotient homology in that degree.",
+          "correspondence": "The finite ordinals encode the ordered words, the finite support functions give chain bases, and the projections realize the induced differentials. The binary product is the binary module direct sum.",
+          "definitions": "The normalized crossing and faces come from Definitions One dot Five and One dot Seven. Definition Three dot Two and Notation Three dot Five give the final quotient complex.",
+          "hypotheses": "The source uses the integer polynomial ring on the squared parameter, a positive finite alphabet size, a nonnegative degree and a nonnegative multiplicity cutoff.",
+          "reviewer": "site-review-68owlkJ9pzMi7eVwlP_tBrSXxCS57mWMI3H49juMZh0",
+          "scope": "The target is the numbered homology assertion. The adjacent chain splitting suggested by the authors is a stronger assertion. The ordered-block conjecture on page eighteen has its own target.",
+          "source_statement": "The numbered statement is Conjecture Five dot Nine in Section Five subsection Three on page nineteen of the first arXiv version."
+        },
+        "dependencies": "Mathlib supplies finite words, polynomial coefficients, finitely supported chains and module subquotients. The paper’s precubic identities justify the complex, and preservation of missing-letter and bounded-count spans justifies projection.",
+        "domains": "Alphabet sizes are precisely the positive integers. Homological degrees and cutoffs are arbitrary natural numbers and the coefficients range over the integer polynomial ring.",
+        "evidence": {
+          "audit_sha256": "d5214082564815ef9094811694efab48e6508a7d25683f13d87514c9b9588100",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c47e3f47945f672c8540585c5feb6f65a7bb418c09b35c68173c43acc551404b"
+        },
+        "nonvacuity": "For two letters in degree four and cutoff one, the full basis contains words with one occurrence of the largest letter and words with more than one occurrence, representing both sides of the filtration.",
+        "preparer": "site-publication-992d6a88002cadb8524b6abc1d09a2b4a3644aaa",
+        "reviewer": "site-review-68owlkJ9pzMi7eVwlP_tBrSXxCS57mWMI3H49juMZh0",
+        "source_sha256": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd",
+        "target_digest": "78b1afe5af78727889d1aea07b892bb2288b7ae5eda729820a9b1bd4bb9dee2b"
+      },
       "source": {
         "authors": [
           "Anthony Christiana",
@@ -40,7 +64,7 @@
         "revision": "992d6a88002cadb8524b6abc1d09a2b4a3644aaa",
         "sha256": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78b1afe5af78727889d1aea07b892bb2288b7ae5eda729820a9b1bd4bb9dee2b"
     }
   }
