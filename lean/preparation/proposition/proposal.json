@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every alphabet size $m\\ge 1$, homological degree $n\\ge 0$, and cutoff $\\ell\\ge 0$, the following isomorphism of $K$-modules exists:",
+      "id": "parameters",
+      "lean_fragment": "    ∀ (alphabetTail degree cutoff : ℕ),\n      let K := Polynomial ℤ\n      let Word (d : ℕ) := Fin d → Fin (alphabetTail + 1)\n      let topLetter := Fin.last alphabetTail",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $K=\\mathbb{Z}[t]$, with $t=y^2$ in the paper, and let $X^{(m)}=\\{v_1<\\cdots<v_m\\}$ with $m\\ge 1$. Let $C_q^m$ be the free $K$-module on all length-$q$ words in this alphabet. The normalized crossing acts on adjacent letters by",
+      "id": "coefficient-and-chains",
+      "lean_fragment": "      let K := Polynomial ℤ\n      let Word (d : ℕ) := Fin d → Fin (alphabetTail + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR(v_a v_b)=\n\\begin{cases}\n(1-t)v_a v_b+t\\,v_b v_a,&a<b,\\\\\nv_b v_a,&a\\ge b.\n\\end{cases}\n$$",
+      "id": "normalized-crossing",
+      "lean_fragment": "      let crossing (d : ℕ) (j : Fin d) :\n          (Word (d + 1) →₀ K) →ₗ[K] (Word (d + 1) →₀ K) :=\n        Finsupp.linearCombination K (fun w =>\n          let a := w j.castSucc\n          let b := w j.succ\n          let swapped := Function.update (Function.update w j.castSucc b) j.succ a\n          if a < b then\n            Finsupp.single w (1 - Polynomial.X) + Finsupp.single swapped Polynomial.X\n          else Finsupp.single swapped 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The left face $d_i^\\ell$ applies crossings at adjacent pairs from $(i-1,i)$ down to $(1,2)$ and then deletes the first letter in each output word. The right face $d_i^r$ applies crossings from $(i,i+1)$ up to $(q-1,q)$ and then deletes the last letter. An empty crossing list acts as the identity. Extend these maps linearly and use",
+      "id": "face-maps",
+      "lean_fragment": "      let leftWall (d : ℕ) : (Word (d + 1) →₀ K) →ₗ[K] (Word d →₀ K) :=\n        Finsupp.linearCombination K\n          (fun w => Finsupp.single (fun j : Fin d => w j.succ) 1)\n      let rightWall (d : ℕ) : (Word (d + 1) →₀ K) →ₗ[K] (Word d →₀ K) :=\n        Finsupp.linearCombination K\n          (fun w => Finsupp.single (fun j : Fin d => w j.castSucc) 1)\n      let rawBoundary (d : ℕ) (w : Word (d + 1)) : Word d →₀ K :=\n        let basis := Finsupp.single w (1 : K)\n        let positions := List.finRange d\n        ∑ i : Fin (d + 1),\n          ((-1 : K) ^ (i.val + 1)) •\n            (leftWall d ((positions.take i.val).reverse.foldl\n                (fun c j => crossing d j c) basis) -\n              rightWall d ((positions.drop i.val).foldl\n                (fun c j => crossing d j c) basis))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\partial_q=\\sum_{i=1}^{q}(-1)^i(d_i^\\ell-d_i^r)\n$$\nwith zero outgoing differential in degree zero.",
+      "id": "signed-differential",
+      "lean_fragment": "      let rawBoundary (d : ℕ) (w : Word (d + 1)) : Word d →₀ K :=\n        let basis := Finsupp.single w (1 : K)\n        let positions := List.finRange d\n        ∑ i : Fin (d + 1),\n          ((-1 : K) ^ (i.val + 1)) •\n            (leftWall d ((positions.take i.val).reverse.foldl\n                (fun c j => crossing d j c) basis) -\n              rightWall d ((positions.drop i.val).foldl\n                (fun c j => crossing d j c) basis))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The final complex $C_\\bullet^{mf}$ is the quotient of $C_\\bullet^m$ by the subcomplex spanned by words missing at least one of $v_2,\\ldots,v_m$. Thus its basis consists of words containing each of these letters at least once, and $v_1$ is optional. Its induced differential discards output words missing any required letter.",
+      "id": "final-complex",
+      "lean_fragment": "      let full : Mask := fun d w =>\n        ∀ a : Fin (alphabetTail + 1), a.val ≠ 0 → ∃ j : Fin d, w j = a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\ell\\ge 0$, let $C_\\bullet^{mf,\\ell}$ be the subcomplex spanned by the surviving words with at most $\\ell$ occurrences of $v_m$. Crossings preserve the multiplicities and the wall maps delete just one letter, so the bound is preserved.",
+      "id": "filtered-subcomplex",
+      "lean_fragment": "      let topCount (d : ℕ) (w : Word d) : ℕ :=\n        (Finset.univ.filter (fun j : Fin d => w j = topLetter)).card\n      let filtered : Mask := fun d w => full d w ∧ topCount d w ≤ cutoff",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient by $C_\\bullet^{mf,\\ell}$ has the complementary basis with more than $\\ell$ occurrences of $v_m$ and the induced quotient differential.",
+      "id": "quotient-differential",
+      "lean_fragment": "      let quotient : Mask := fun d w => full d w ∧ cutoff < topCount d w\n      let Chains (keep : Mask) (d : ℕ) := {w : Word d // keep d w} →₀ K\n      let crossing (d : ℕ) (j : Fin d) :\n          (Word (d + 1) →₀ K) →ₗ[K] (Word (d + 1) →₀ K) :=\n        Finsupp.linearCombination K (fun w =>\n          let a := w j.castSucc\n          let b := w j.succ\n          let swapped := Function.update (Function.update w j.castSucc b) j.succ a\n          if a < b then\n            Finsupp.single w (1 - Polynomial.X) + Finsupp.single swapped Polynomial.X\n          else Finsupp.single swapped 1)\n      let leftWall (d : ℕ) : (Word (d + 1) →₀ K) →ₗ[K] (Word d →₀ K) :=\n        Finsupp.linearCombination K\n          (fun w => Finsupp.single (fun j : Fin d => w j.succ) 1)\n      let rightWall (d : ℕ) : (Word (d + 1) →₀ K) →ₗ[K] (Word d →₀ K) :=\n        Finsupp.linearCombination K\n          (fun w => Finsupp.single (fun j : Fin d => w j.castSucc) 1)\n      let rawBoundary (d : ℕ) (w : Word (d + 1)) : Word d →₀ K :=\n        let basis := Finsupp.single w (1 : K)\n        let positions := List.finRange d\n        ∑ i : Fin (d + 1),\n          ((-1 : K) ^ (i.val + 1)) •\n            (leftWall d ((positions.take i.val).reverse.foldl\n                (fun c j => crossing d j c) basis) -\n              rightWall d ((positions.drop i.val).foldl\n                (fun c j => crossing d j c) basis))\n      let project (keep : Mask) (d : ℕ) :\n          (Word d →₀ K) →ₗ[K] Chains keep d :=\n        Finsupp.linearCombination K (fun w =>\n          if h : keep d w then Finsupp.single ⟨w, h⟩ 1 else 0)\n      let boundary (keep : Mask) (d : ℕ) :\n          Chains keep (d + 1) →ₗ[K] Chains keep d :=\n        Finsupp.linearCombination K (fun w => project keep d (rawBoundary d w.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every alphabet size $m\\ge 1$, homological degree $n\\ge 0$, and cutoff $\\ell\\ge 0$, the following isomorphism of $K$-modules exists:\n\n$$\nH_n(C_\\bullet^{mf})\\cong H_n(C_\\bullet^{mf,\\ell})\\oplus\nH_n(C_\\bullet^{mf}/C_\\bullet^{mf,\\ell}).\n$$",
+      "id": "homology-isomorphism",
+      "lean_fragment": "      let cycles (keep : Mask) : (d : ℕ) → Submodule K (Chains keep d) :=\n        fun\n        | 0 => ⊤\n        | d + 1 => LinearMap.ker (boundary keep d)\n      let homology (keep : Mask) (d : ℕ) : Type :=\n        (cycles keep d) ⧸\n          Submodule.comap (cycles keep d).subtype (LinearMap.range (boundary keep d))\n      Nonempty\n        (homology full degree ≃ₗ[K] (homology filtered degree × homology quotient degree))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-992d6a88002cadb8524b6abc1d09a2b4a3644aaa",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the authors’ proposed degreewise direct sum over the integer polynomial ring. The two terms come from the subcomplex with a bounded number of largest letters and the quotient by that subcomplex.",
+      "credit": "Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun proposed the decomposition in the first arXiv version. Their table reports computations at particular integer values of the parameter.",
+      "motivation": "The final complexes are the building blocks in the computation of HOMFLYPT Yang–Baxter homology. Counting occurrences of the largest letter gives a filtration that the authors used to look for further decompositions.",
+      "statement": "For every alphabet size $m\\ge 1$, homological degree $n\\ge 0$, and cutoff $\\ell\\ge 0$, the following isomorphism of $K$-modules exists:\n\n$$\nH_n(C_\\bullet^{mf})\\cong H_n(C_\\bullet^{mf,\\ell})\\oplus\nH_n(C_\\bullet^{mf}/C_\\bullet^{mf,\\ell}).\n$$",
+      "title": "Homology splitting by maximum-letter multiplicity for the HOMFLYPT Yang–Baxter operator"
+    },
+    "zh": {
+      "contribution": "冻结目标表达整数多项式环上的逐次同调直和分解。两个直和项分别来自最大字母出现次数有上界的子复形和由此得到的商复形。",
+      "credit": "Anthony Christiana、Ben Clingenpeel、Huizheng Guo、Jinseok Oh、Józef H. Przytycki、Xiao Wang 和 Hongdae Yun 在预印本第一版提出此分解。作者的表格记录了参数取特定整数值时的计算。",
+      "motivation": "最终复形是计算 HOMFLYPT 杨–巴克斯特同调的基本组成部分。作者按最大字母的出现次数给最终复形加上过滤，以研究其同调能否进一步分解。",
+      "statement": "对任意字母表大小 $m\\ge 1$、同调次数 $n\\ge 0$ 及过滤上界 $\\ell\\ge 0$，存在如下 $K$-模同构：\n\n$$\nH_n(C_\\bullet^{mf})\\cong H_n(C_\\bullet^{mf,\\ell})\\oplus\nH_n(C_\\bullet^{mf}/C_\\bullet^{mf,\\ell}).\n$$",
+      "title": "HOMFLYPT 杨–巴克斯特同调按最大字母出现次数的分裂"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084548-CC5B-HomflyptYangBaxterMaximumLetterHomologySplitting",
+  "review_scope": {
+    "boundary_cases": "The binders cover a one-letter alphabet, degree zero and cutoff zero. Below the number of required letters there are no retained words and the corresponding chain group vanishes.",
+    "correspondence": {
+      "conclusion": "Final homology in the selected degree is linearly isomorphic to the direct sum of the filtered homology and the quotient homology in that degree.",
+      "correspondence": "The finite ordinals encode the ordered words, the finite support functions give chain bases, and the projections realize the induced differentials. The binary product is the binary module direct sum.",
+      "definitions": "The normalized crossing and faces come from Definitions One dot Five and One dot Seven. Definition Three dot Two and Notation Three dot Five give the final quotient complex.",
+      "hypotheses": "The source uses the integer polynomial ring on the squared parameter, a positive finite alphabet size, a nonnegative degree and a nonnegative multiplicity cutoff.",
+      "reviewer": "site-review-68owlkJ9pzMi7eVwlP_tBrSXxCS57mWMI3H49juMZh0",
+      "scope": "The target is the numbered homology assertion. The adjacent chain splitting suggested by the authors is a stronger assertion. The ordered-block conjecture on page eighteen has its own target.",
+      "source_statement": "The numbered statement is Conjecture Five dot Nine in Section Five subsection Three on page nineteen of the first arXiv version."
+    },
+    "dependencies": "Mathlib supplies finite words, polynomial coefficients, finitely supported chains and module subquotients. The paper’s precubic identities justify the complex, and preservation of missing-letter and bounded-count spans justifies projection.",
+    "domains": "Alphabet sizes are precisely the positive integers. Homological degrees and cutoffs are arbitrary natural numbers and the coefficients range over the integer polynomial ring.",
+    "nonvacuity": "For two letters in degree four and cutoff one, the full basis contains words with one occurrence of the largest letter and words with more than one occurrence, representing both sides of the filtration.",
+    "preparer": "site-publication-992d6a88002cadb8524b6abc1d09a2b4a3644aaa",
+    "reviewer": "site-review-68owlkJ9pzMi7eVwlP_tBrSXxCS57mWMI3H49juMZh0",
+    "source_sha256": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd",
+    "target_digest": "78b1afe5af78727889d1aea07b892bb2288b7ae5eda729820a9b1bd4bb9dee2b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Christiana",
+      "Ben Clingenpeel",
+      "Huizheng Guo",
+      "Jinseok Oh",
+      "Józef H. Przytycki",
+      "Xiao Wang",
+      "Hongdae Yun"
+    ],
+    "locator": "Section Five dot Three, Conjecture Five dot Nine, page nineteen of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "The seven named authors defined the final complex and proposed this homology decomposition. Their table on page twenty reports calculations after specializing the parameter.",
+    "revision": "992d6a88002cadb8524b6abc1d09a2b4a3644aaa",
+    "sha256": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd"
+  },
+  "source_digest": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd",
+  "sources": {
+    "README.md": {
+      "sha256": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (alphabetTail degree cutoff : ℕ),\n      let K := Polynomial ℤ\n      let Word (d : ℕ) := Fin d → Fin (alphabetTail + 1)\n      let topLetter := Fin.last alphabetTail\n      let Mask := (d : ℕ) → Word d → Prop\n      let full : Mask := fun d w =>\n        ∀ a : Fin (alphabetTail + 1), a.val ≠ 0 → ∃ j : Fin d, w j = a\n      let topCount (d : ℕ) (w : Word d) : ℕ :=\n        (Finset.univ.filter (fun j : Fin d => w j = topLetter)).card\n      let filtered : Mask := fun d w => full d w ∧ topCount d w ≤ cutoff\n      let quotient : Mask := fun d w => full d w ∧ cutoff < topCount d w\n      let Chains (keep : Mask) (d : ℕ) := {w : Word d // keep d w} →₀ K\n      let crossing (d : ℕ) (j : Fin d) :\n          (Word (d + 1) →₀ K) →ₗ[K] (Word (d + 1) →₀ K) :=\n        Finsupp.linearCombination K (fun w =>\n          let a := w j.castSucc\n          let b := w j.succ\n          let swapped := Function.update (Function.update w j.castSucc b) j.succ a\n          if a < b then\n            Finsupp.single w (1 - Polynomial.X) + Finsupp.single swapped Polynomial.X\n          else Finsupp.single swapped 1)\n      let leftWall (d : ℕ) : (Word (d + 1) →₀ K) →ₗ[K] (Word d →₀ K) :=\n        Finsupp.linearCombination K\n          (fun w => Finsupp.single (fun j : Fin d => w j.succ) 1)\n      let rightWall (d : ℕ) : (Word (d + 1) →₀ K) →ₗ[K] (Word d →₀ K) :=\n        Finsupp.linearCombination K\n          (fun w => Finsupp.single (fun j : Fin d => w j.castSucc) 1)\n      let rawBoundary (d : ℕ) (w : Word (d + 1)) : Word d →₀ K :=\n        let basis := Finsupp.single w (1 : K)\n        let positions := List.finRange d\n        ∑ i : Fin (d + 1),\n          ((-1 : K) ^ (i.val + 1)) •\n            (leftWall d ((positions.take i.val).reverse.foldl\n                (fun c j => crossing d j c) basis) -\n              rightWall d ((positions.drop i.val).foldl\n                (fun c j => crossing d j c) basis))\n      let project (keep : Mask) (d : ℕ) :\n          (Word d →₀ K) →ₗ[K] Chains keep d :=\n        Finsupp.linearCombination K (fun w =>\n          if h : keep d w then Finsupp.single ⟨w, h⟩ 1 else 0)\n      let boundary (keep : Mask) (d : ℕ) :\n          Chains keep (d + 1) →ₗ[K] Chains keep d :=\n        Finsupp.linearCombination K (fun w => project keep d (rawBoundary d w.val))\n      let cycles (keep : Mask) : (d : ℕ) → Submodule K (Chains keep d) :=\n        fun\n        | 0 => ⊤\n        | d + 1 => LinearMap.ker (boundary keep d)\n      let homology (keep : Mask) (d : ℕ) : Type :=\n        (cycles keep d) ⧸\n          Submodule.comap (cycles keep d).subtype (LinearMap.range (boundary keep d))\n      Nonempty\n        (homology full degree ≃ₗ[K] (homology filtered degree × homology quotient degree))\n",
+    "state": "preparing",
+    "target_digest": "78b1afe5af78727889d1aea07b892bb2288b7ae5eda729820a9b1bd4bb9dee2b"
+  },
+  "target_id": "proposition"
+}
