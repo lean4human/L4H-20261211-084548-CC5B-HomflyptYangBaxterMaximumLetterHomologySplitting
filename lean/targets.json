@@ -37,11 +37,11 @@
         "locator": "Section Five dot Three, Conjecture Five dot Nine, page nineteen of the first arXiv version.",
         "path": "README.md",
         "prior_credit": "The seven named authors defined the final complex and proposed this homology decomposition. Their table on page twenty reports calculations after specializing the parameter.",
-        "revision": "992d6a88002cadb8524b6abc1d09a2b4a3644aaa",
-        "sha256": "c252638fe9bedb1f1a188528a7e48f69aee4d9006d04065edc91b79340d3fdbd"
+        "revision": "7a6d3a5197eea6dfca4072d7c91f5345a61b9488",
+        "sha256": "f207e10a4fa6f4ec3f1ad1282e88971a055ca1fd5b82e6c39864477ac1f565e6"
       },
       "state": "preparing",
-      "target_digest": "78b1afe5af78727889d1aea07b892bb2288b7ae5eda729820a9b1bd4bb9dee2b"
+      "target_digest": "d36bf2cbdf388db2c9b85828a298cf96a61da89daab6f187bdbb9be0adcfe3d1"
     }
   }
 }
