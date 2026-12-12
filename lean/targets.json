@@ -24,6 +24,30 @@
           "value": "最终复形是计算 HOMFLYPT 杨–巴克斯特同调的基本组成部分。本猜想研究按最大字母出现次数过滤能否分解最终复形的同调。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameters include a one-letter alphabet, degree zero and cutoff zero. Required letters and the cutoff can force chain groups to vanish.",
+        "correspondence": {
+          "conclusion": "For each choice of the parameters there exists a linear isomorphism from final homology to the direct sum of the filtered and quotient homologies in the same degree.",
+          "correspondence": "The word masks realize the three bases and their projections give the induced differentials. The helper quotients the cycles by the incoming boundary ranges and forms the binary linear equivalence.",
+          "definitions": "The source gives the crossing and faces in Definitions One dot Five and One dot Seven, the final quotient in Definition Three dot Two and Notation Three dot Five, and the count filtration in Section Five subsection Three.",
+          "hypotheses": "The coefficients lie in the integer polynomial ring on the squared paper parameter. The alphabet is ordered and nonempty, with arbitrary nonnegative homological degree and cutoff.",
+          "reviewer": "site-review-4-nI6MUEV4mH0s6K6Lys-RmYzrDMC9BtEA1ZlpucWmY",
+          "scope": "The numbered display concerns homology over the polynomial ring. The nearby chain-level question and the ordered-block splitting on page eighteen have their own statements.",
+          "source_statement": "The source is the displayed Conjecture Five dot Nine on page nineteen in Section Five subsection Three of the first arXiv version."
+        },
+        "dependencies": "Mathlib provides polynomial modules, free modules on finite words, linear maps and subquotients. The paper’s precubic identities and preservation under the masks justify the three induced complexes.",
+        "domains": "The alphabet size ranges over the positive integers. Degrees and multiplicity cutoffs range over the natural numbers.",
+        "evidence": {
+          "audit_sha256": "cfb40e78e36c77286cfcb5f9b931b733762972fb19091298b2185a4dee3a770a",
+          "owner_pull_request": 2,
+          "proposal_sha256": "0a70cc88b0006f9d75994614e762b870adc83c73f53d6d839f1b67e0ab9424e5"
+        },
+        "nonvacuity": "In degree two with two letters and cutoff one, the final basis includes a word with one maximum and a word with two maxima.",
+        "preparer": "site-publication-7a6d3a5197eea6dfca4072d7c91f5345a61b9488",
+        "reviewer": "site-review-4-nI6MUEV4mH0s6K6Lys-RmYzrDMC9BtEA1ZlpucWmY",
+        "source_sha256": "f207e10a4fa6f4ec3f1ad1282e88971a055ca1fd5b82e6c39864477ac1f565e6",
+        "target_digest": "d36bf2cbdf388db2c9b85828a298cf96a61da89daab6f187bdbb9be0adcfe3d1"
+      },
       "source": {
         "authors": [
           "Anthony Christiana",
@@ -40,7 +64,7 @@
         "revision": "7a6d3a5197eea6dfca4072d7c91f5345a61b9488",
         "sha256": "f207e10a4fa6f4ec3f1ad1282e88971a055ca1fd5b82e6c39864477ac1f565e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d36bf2cbdf388db2c9b85828a298cf96a61da89daab6f187bdbb9be0adcfe3d1"
     }
   }
