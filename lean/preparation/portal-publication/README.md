@@ -38,3 +38,22 @@ The portal freezes the statement below and registers the exact [Lean target](../
     with zero outgoing differential in degree zero.
     
     The final complex $C_\bullet^{mf}$ is the quotient of $C_\bullet^m$ by the subcomplex spanned by words missing at least one of $v_2,\ldots,v_m$. Thus its basis consists of words containing each of these letters at least once, and $v_1$ is optional. Its induced differential discards output words missing any required letter. For $\ell\ge 0$, let $C_\bullet^{mf,\ell}$ be the subcomplex spanned by the surviving words with at most $\ell$ occurrences of $v_m$. Crossings preserve the multiplicities and the wall maps delete just one letter, so the bound is preserved. The quotient by $C_\bullet^{mf,\ell}$ has the complementary basis with more than $\ell$ occurrences of $v_m$ and the induced quotient differential.
+
+## Source attribution
+
+Authors: Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, Hongdae Yun
+
+Location: Section Five dot Three, Conjecture Five dot Nine, page nineteen of the first arXiv version.
+
+The seven named authors defined the final complex and proposed this homology decomposition. Their table on page twenty reports calculations after specializing the parameter.
+
+Previous manuscript commit: `992d6a88002cadb8524b6abc1d09a2b4a3644aaa`
+
+## 中文题面
+
+对任意字母表大小 $m\ge 1$、同调次数 $n\ge 0$ 及过滤上界 $\ell\ge 0$，存在如下 $K$-模同构：
+
+$$
+H_n(C_\bullet^{mf})\cong H_n(C_\bullet^{mf,\ell})\oplus
+H_n(C_\bullet^{mf}/C_\bullet^{mf,\ell}).
+$$

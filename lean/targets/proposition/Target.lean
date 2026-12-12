@@ -1,5 +1,18 @@
 import Mathlib
 
+private abbrev homologySplits {R FullChain FilteredChain QuotientChain : Type}
+    [Ring R]
+    [AddCommGroup FullChain] [Module R FullChain]
+    [AddCommGroup FilteredChain] [Module R FilteredChain]
+    [AddCommGroup QuotientChain] [Module R QuotientChain]
+    (fullCycles fullBoundaries : Submodule R FullChain)
+    (filteredCycles filteredBoundaries : Submodule R FilteredChain)
+    (quotientCycles quotientBoundaries : Submodule R QuotientChain) : Prop :=
+  Nonempty
+    (((↥fullCycles) ⧸ Submodule.comap fullCycles.subtype fullBoundaries) ≃ₗ[R]
+      (((↥filteredCycles) ⧸ Submodule.comap filteredCycles.subtype filteredBoundaries) ×
+        ((↥quotientCycles) ⧸ Submodule.comap quotientCycles.subtype quotientBoundaries)))
+
 def wishpool_target_prop : Prop := by
   classical
   exact
@@ -50,8 +63,7 @@ def wishpool_target_prop : Prop := by
         fun
         | 0 => ⊤
         | d + 1 => LinearMap.ker (boundary keep d)
-      let homology (keep : Mask) (d : ℕ) : Type :=
-        (cycles keep d) ⧸
-          Submodule.comap (cycles keep d).subtype (LinearMap.range (boundary keep d))
-      Nonempty
-        (homology full degree ≃ₗ[K] (homology filtered degree × homology quotient degree))
+      homologySplits
+        (cycles full degree) (LinearMap.range (boundary full degree))
+        (cycles filtered degree) (LinearMap.range (boundary filtered degree))
+        (cycles quotient degree) (LinearMap.range (boundary quotient degree))
