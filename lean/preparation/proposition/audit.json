@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Alphabet size one, zero degree and zero cutoff are all included by the given binders.",
+      "clause": "parameters",
+      "conclusion": "Each parameter triple is required to admit its own linear equivalence over the fixed polynomial ring.",
+      "definitions": "Alphabet size is the successor of its binder. The last finite index represents the maximum letter.",
+      "dependencies": "Finite ordinals carry their standard order and the successor construction enumerates precisely the intended sizes.",
+      "hypotheses": "The successor encoding enforces a positive alphabet size. Degree and cutoff include all nonnegative values.",
+      "nonvacuity": "The parameters admit, for example, two letters, degree four and cutoff one, with words on both sides of the filtration.",
+      "quantifiers": "The three natural number binders range independently over the alphabet predecessor, homological degree, and cutoff.",
+      "scope_and_credit": "The authors use these parameters in the setting for Conjecture Five dot Nine and the examples on the next page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is the unique ambient basis element in degree zero. A one-letter alphabet has one word in each degree.",
+      "clause": "coefficient-and-chains",
+      "conclusion": "This identification sends tensor basis elements to words and uses the same ring in the boundary and the homology modules.",
+      "definitions": "A function on a finite position set encodes a word, and finitely supported coefficient functions form the free chain module.",
+      "dependencies": "Mathlib provides ordered finite sets, integer polynomials, their distinguished indeterminate and finitely supported free modules.",
+      "hypotheses": "The coefficient ring is the integer polynomial ring whose indeterminate corresponds to the square of the original parameter.",
+      "nonvacuity": "In degree one, the basis contains one vector per letter and the integer polynomial coefficient ring is nonzero.",
+      "quantifiers": "In each degree the ambient chain basis contains all words of the specified length on the chosen ordered alphabet.",
+      "scope_and_credit": "The normalization and ambient tensor powers come from Definitions One dot Five and One dot Seven of the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the letters agree, exchanging them fixes the word with coefficient one. A one-letter word has no eligible pair.",
+      "clause": "normalized-crossing",
+      "conclusion": "In the ascending branch the original word has coefficient one minus the indeterminate and the exchanged word has coefficient the indeterminate.",
+      "definitions": "The two adjacent indices are the current index and its successor. Two updates exchange just the letters in those positions.",
+      "dependencies": "The construction uses the free module universal map on the word basis and the standard order of finite ordinals.",
+      "hypotheses": "The strict ascending comparison selects the two-term branch. Equal and descending pairs use the single exchanged term.",
+      "nonvacuity": "An ascending pair of distinct letters exists in a two-letter alphabet and gives two distinct basis words.",
+      "quantifiers": "The rule applies at each adjacent pair in every word of length at least two and is extended linearly.",
+      "scope_and_credit": "The two branches are the Boltzmann weights of Definition One dot Five with a renamed polynomial indeterminate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either wall the crossing list is empty when the chosen position is already at that wall. The fold then returns its input.",
+      "clause": "face-maps",
+      "conclusion": "The left wall reads the tail by successor indices. The right wall reads the initial segment before the last index.",
+      "definitions": "The reversed prefix starts with the adjacent pair just to the left. The forward suffix starts with the pair just to the right.",
+      "dependencies": "The list of adjacent positions is ordered by increasing finite index. The folds apply the linear crossing maps in list order.",
+      "hypotheses": "The crossing can return a linear combination. Each wall map deletes the relevant end letter in every resulting basis word.",
+      "nonvacuity": "In a word of length two, the second position has one left crossing and the first position has one right crossing.",
+      "quantifiers": "Each input position specifies a left face and a right face. Their adjacent crossings run toward the corresponding wall.",
+      "scope_and_credit": "Definition One dot Seven and the face compositions in Proposition Two dot Seven identify the same two wall maps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outgoing differential at degree zero is zero, so its cycles are the entire degree-zero module.",
+      "clause": "signed-differential",
+      "conclusion": "The raw boundary is the alternating difference in the text. The projected boundary gives the corresponding retained basis differential.",
+      "definitions": "Adding one to the zero-based index supplies the one-based exponent. Each summand is the signed left face minus right face.",
+      "dependencies": "The paper’s precubic face identities give the square-zero relation. Its restrictions and projections inherit it.",
+      "hypotheses": "The paper constructs the differential from the two faces of the normalized column-unital Yang–Baxter operator.",
+      "nonvacuity": "Words in higher degrees have genuine crossing positions, and the definition applies even when individual summands cancel.",
+      "quantifiers": "For an input of length one more than the output degree, the sum runs through every input position once.",
+      "scope_and_credit": "The sign order and the face subtraction follow Section One subsection One of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one letter the required list is empty. In degrees smaller than the number of required letters there are no retained words.",
+      "clause": "final-complex",
+      "conclusion": "Quotienting by the missing-letter span leaves the retained words free and kills output terms missing a required letter.",
+      "definitions": "The final mask is the condition that each finite letter index other than zero occurs at some word position.",
+      "dependencies": "Quotients by spans of subsets of a free basis have the complementary basis. Projection supplies the induced boundary.",
+      "hypotheses": "The span of missing-letter words is a subcomplex because crossings preserve contents and deletion cannot create a missing letter.",
+      "nonvacuity": "For two letters the word consisting of the maximum letter already occurs in the final basis in degree one.",
+      "quantifiers": "Every letter except the minimum must occur in each retained word, with occurrence indices chosen independently for each letter.",
+      "scope_and_credit": "Definition Three dot Two and Notation Three dot Five give the final complex with the minimum letter optional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For more than one letter a zero cutoff leaves no retained words. A cutoff at least the word length keeps every final basis word in that degree.",
+      "clause": "filtered-subcomplex",
+      "conclusion": "The weak bound defines the subcomplex of the final complex. Projected outputs lie in its retained basis.",
+      "definitions": "The last finite letter is the maximum. Counting the positions equal to it gives the filtration statistic.",
+      "dependencies": "Finite-set filtering and cardinality compute the count. The original final mask remains a conjunct of the filtered mask.",
+      "hypotheses": "Each crossing preserves the letter counts in every basis summand. A wall deletion can only keep or lower the maximum count.",
+      "nonvacuity": "For two letters at cutoff one, a two-letter word with exactly one maximum is in the filtered basis.",
+      "quantifiers": "For every cutoff the count is made on each retained word and includes all occurrences of the maximum letter.",
+      "scope_and_credit": "The opening paragraph of Section Five subsection Three sets the same upper bound on occurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient has zero group in any degree whose word length is at most the cutoff.",
+      "clause": "quotient-differential",
+      "conclusion": "Computing the raw boundary and projecting discards missing-letter terms and terms in the filtered subcomplex.",
+      "definitions": "The quotient basis consists of final words with count strictly above the cutoff, as complementary basis representatives.",
+      "dependencies": "The kernel of the basis projection within the final module is the filtered span. Induced maps obey the square-zero relation.",
+      "hypotheses": "The weak-bound span is closed under boundary. This ensures the induced map on complementary representatives is well defined.",
+      "nonvacuity": "For two letters at cutoff one, the word consisting of two copies of the maximum lies in the quotient basis.",
+      "quantifiers": "The chain quotient and its induced differential are defined degree by degree for every alphabet and cutoff.",
+      "scope_and_credit": "The third complex in the authors’ displayed homology formula is the quotient by precisely this bounded-count subcomplex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the outgoing map is zero and all elements are cycles. The incoming range still comes from degree one.",
+      "clause": "homology-modules",
+      "conclusion": "The helper receives both submodules for each complex and forms the quotient of the cycles by the boundaries viewed inside them.",
+      "definitions": "Positive-degree cycles are the outgoing kernel and boundaries are the next boundary map’s range. Pullback views the range inside cycles.",
+      "dependencies": "Linear map kernels and ranges and submodule pullback encode the kernel modulo image definition of homology.",
+      "hypotheses": "The three induced boundaries square to zero, so the incoming image is contained in the outgoing kernel.",
+      "nonvacuity": "For one letter the normalized crossings fix each word and the left and right faces agree. This yields a nonzero degree-zero full homology module.",
+      "quantifiers": "Cycles and incoming boundaries are taken in the same chosen degree for each of the three complex models.",
+      "scope_and_credit": "The paper gives its homology convention in Section One subsection One and applies it to all three complexes in Conjecture Five dot Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulation still applies if the filtered or quotient module is zero. The domain and factors use the same degree.",
+      "clause": "homology-isomorphism",
+      "conclusion": "There is a linear equivalence from final homology to the two-term product, canonically isomorphic to the finite module direct sum.",
+      "definitions": "The private abbreviation uses three cycle subtypes, their three pulled-back boundary submodules, and the product of two quotient modules.",
+      "dependencies": "Expanding the abbreviation supplies the same three cycle quotients as the previous target. Mathlib supplies the linear equivalence and product.",
+      "hypotheses": "The same polynomial ring acts on each quotient. The specified group and module instances supply the additive and scalar structures.",
+      "nonvacuity": "The existence assertion compares concrete cycle quotients. The source supplies finite examples at specialized parameter values.",
+      "quantifiers": "The linear equivalence is existential for each parameter triple, as expressed by Nonempty inside the universal quantifiers.",
+      "scope_and_credit": "The seven authors state the homology isomorphism on page nineteen. The preceding paragraph separately proposes a chain-level splitting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a70cc88b0006f9d75994614e762b870adc83c73f53d6d839f1b67e0ab9424e5",
+  "repository": "lean4human/L4H-20261211-084548-CC5B-HomflyptYangBaxterMaximumLetterHomologySplitting",
+  "reviewer_operation": "site-review-4-nI6MUEV4mH0s6K6Lys-RmYzrDMC9BtEA1ZlpucWmY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript captures the complete displayed Conjecture Five dot Nine and the constructions needed to interpret its three homology modules. The quantifiers cover all positive alphabet sizes, nonnegative degrees and nonnegative cutoffs over the original integer polynomial ring. The two face maps, signed boundary, final quotient and count filtration yield the same three induced complexes. The replacement retains the existence of the degreewise linear equivalence by forming the same cycle quotients with explicit ambient module instances. The preceding chain-level question is separately located in the source.",
+  "source_digest": "f207e10a4fa6f4ec3f1ad1282e88971a055ca1fd5b82e6c39864477ac1f565e6",
+  "target_id": "proposition"
+}
